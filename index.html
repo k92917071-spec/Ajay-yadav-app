@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shri Balaji College, Pacheri Bari — Reunion (2018–2021)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      background-color: #F7F8FA;
+      color: #202938;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+    .dark body {
+      background-color: #0F172A;
+      color: #F1F5F9;
+    }
+    .tap-48 {
+      min-height: 48px;
+      min-width: 48px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Main Mobile Container (Starts directly in Guest Mode) -->
+  <main class="max-w-md mx-auto px-3.5 pt-3.5 space-y-3.5">
+
+    <!-- Compact Control Strip -->
+    <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] px-3 py-2">
+      <div class="min-w-0">
+        <div class="text-[11px] font-medium text-[#737B87] truncate">Shri Balaji College, Pacheri Bari</div>
+        <div id="sessionStatusLabel" class="text-xs font-bold text-[#172B4D] dark:text-white truncate">Guest Mode</div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="toggleLang()" id="langBtn"
+          class="h-10 px-2.5 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 text-xs font-semibold">
+          हिं / EN
+        </button>
+        <button type="button" onclick="toggleDark()" aria-label="Theme"
+          class="h-10 w-10 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 flex items-center justify-center">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="toggleAdminMode()" id="adminToggleBtn"
+          class="h-10 px-2.5 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 text-xs font-semibold flex items-center gap-1">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span>Admin</span>
+        </button>
+        <button type="button" onclick="handleAuthButton()" id="authActionBtn"
+          class="h-10 px-3 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">
+          Google Login
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: HOME ================= -->
+    <section id="tab-home" class="tab-content space-y-3.5">
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="eventStatusBadge" onclick="adminQuickToggleStatus()"
+            class="px-2.5 py-1 rounded-[6px] text-[11px] font-semibold uppercase tracking-wide cursor-pointer"></span>
+          <span class="text-[11px] font-medium text-[#737B87]">Batch 2018–2021</span>
+        </div>
+
+        <div>
+          <h1 id="evTitle" class="text-base font-bold text-[#172B4D] dark:text-white leading-snug"></h1>
+          <p class="text-xs text-[#737B87] mt-1">
+            <span id="evDateTime"></span> • <span id="evVenue"></span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] py-2">
+            <div id="cdDays" class="text-base font-bold text-[#172B4D] dark:text-white">--</div>
+            <div class="text-[10px] font-medium text-[#737B87]">Days</div>
+          </div>
+          <div class="bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] py-2">
+            <div id="cdHours" class="text-base font-bold text-[#172B4D] dark:text-white">--</div>
+            <div class="text-[10px] font-medium text-[#737B87]">Hours</div>
+          </div>
+          <div class="bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] py-2">
+            <div id="cdMins" class="text-base font-bold text-[#172B4D] dark:text-white">--</div>
+            <div class="text-[10px] font-medium text-[#737B87]">Mins</div>
+          </div>
+          <div class="bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] py-2">
+            <div id="cdSecs" class="text-base font-bold text-[#172B4D] dark:text-white">--</div>
+            <div class="text-[10px] font-medium text-[#737B87]">Secs</div>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="shareWhatsApp()"
+            class="flex-1 tap-48 rounded-[8px] bg-[#23845B] text-white text-xs font-semibold px-3 flex items-center justify-center gap-1.5">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>Share on WhatsApp</span>
+          </button>
+          <button type="button" onclick="openEditEventModal()" id="editEventBtn"
+            class="hidden tap-48 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 bg-[#F7F8FA] dark:bg-slate-800 text-xs font-semibold px-3">
+            Edit
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-3">
+          <div class="text-[11px] text-[#737B87]">Confirmed</div>
+          <div id="kpiConfirmed" class="text-lg font-bold text-[#23845B] mt-0.5">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-3">
+          <div class="text-[11px] text-[#737B87]">Guests</div>
+          <div id="kpiGuests" class="text-lg font-bold text-[#172B4D] dark:text-white mt-0.5">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-3">
+          <div class="text-[11px] text-[#737B87]">Collected</div>
+          <div id="kpiFund" class="text-lg font-bold text-[#172B4D] dark:text-white mt-0.5">₹0</div>
+        </div>
+      </div>
+
+      <!-- RSVP Card -->
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[#172B4D] dark:text-white">RSVP Status</h2>
+            <p class="text-xs text-[#737B87]">Apni attendance update karein</p>
+          </div>
+          <select id="rsvpMemberSelect" onchange="state.selectedRsvpId = this.value; saveState();"
+            class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 text-xs font-medium">
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setRsvpStatus('yes')" id="rsvpBtn-yes"
+            class="tap-48 rounded-[8px] border text-xs font-semibold flex items-center justify-center">
+            Aa raha hun
+          </button>
+          <button type="button" onclick="setRsvpStatus('maybe')" id="rsvpBtn-maybe"
+            class="tap-48 rounded-[8px] border text-xs font-semibold flex items-center justify-center">
+            Shayad
+          </button>
+          <button type="button" onclick="setRsvpStatus('no')" id="rsvpBtn-no"
+            class="tap-48 rounded-[8px] border text-xs font-semibold flex items-center justify-center">
+            Nahi aa sakta
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] px-3 py-2">
+          <span class="text-xs font-semibold">Saath mein guests</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeGuests(-1)"
+              class="w-10 h-10 rounded-[8px] border border-[#E5E8ED] dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm">-</button>
+            <span id="rsvpGuestsCount" class="w-6 text-center text-sm font-bold">0</span>
+            <button type="button" onclick="changeGuests(1)"
+              class="w-10 h-10 rounded-[8px] bg-[#172B4D] text-white font-bold text-sm">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Polls -->
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[#172B4D] dark:text-white">Date & Venue Polls</h2>
+          <button type="button" onclick="openAddPollModal()" id="addPollBtn"
+            class="hidden h-9 px-3 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">
+            + Poll
+          </button>
+        </div>
+        <div id="pollsContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Notices & Comments -->
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[#172B4D] dark:text-white">Notices & Comments</h2>
+          <button type="button" onclick="openAddNoticeModal()" id="addNoticeBtn"
+            class="hidden h-9 px-3 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">
+            + Notice
+          </button>
+        </div>
+        <div id="noticesContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: STUDENTS (MATH & BIO FILTER ONLY HERE) ================= -->
+    <section id="tab-students" class="tab-content hidden space-y-3">
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[#172B4D] dark:text-white">Students</h2>
+            <p class="text-xs text-[#737B87]">Card tap karke details aur photo dekhein</p>
+          </div>
+          <button type="button" onclick="openAddStudentModal()" id="addStudentBtn"
+            class="hidden h-9 px-3 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">
+            + Add
+          </button>
+        </div>
+
+        <input id="studentSearch" oninput="renderStudents()" type="search" placeholder="Naam ya city search karein..."
+          class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 text-xs focus:outline-none focus:border-[#172B4D]" />
+
+        <div class="grid grid-cols-3 gap-1.5 bg-[#F7F8FA] dark:bg-slate-800 p-1 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700">
+          <button type="button" onclick="setStreamFilter('ALL')" id="filter-ALL"
+            class="h-10 rounded-[6px] text-xs font-semibold transition">All</button>
+          <button type="button" onclick="setStreamFilter('Math')" id="filter-Math"
+            class="h-10 rounded-[6px] text-xs font-semibold transition">Math</button>
+          <button type="button" onclick="setStreamFilter('Bio')" id="filter-Bio"
+            class="h-10 rounded-[6px] text-xs font-semibold transition">Bio</button>
+        </div>
+      </div>
+
+      <div id="studentsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ================= TAB 3: CHAT (GOOGLE SIGN-IN REQUIRED TO POST) ================= -->
+    <section id="tab-chat" class="tab-content hidden space-y-3">
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2 border-b border-[#E5E8ED] dark:border-slate-800 pb-2.5">
+          <div>
+            <h2 class="text-sm font-bold text-[#172B4D] dark:text-white">Batch Chat</h2>
+            <p class="text-[11px] text-[#737B87]">Phone numbers hidden • Chat ke liye Google login zaroori</p>
+          </div>
+          <button type="button" onclick="openAdminChatAccessModal()" id="adminChatAccessBtn"
+            class="hidden h-9 px-2.5 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 text-xs font-semibold">
+            Manage Access
+          </button>
+        </div>
+
+        <div id="chatIdentityBanner" class="rounded-[8px] px-3 py-2 text-xs bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 flex items-center justify-between gap-2">
+        </div>
+
+        <div id="chatMessages" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+
+        <form onsubmit="handleChatSubmit(event)" class="flex gap-2">
+          <input id="chatInput" type="text" required placeholder="Message likhein..."
+            class="flex-1 tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 text-xs focus:outline-none focus:border-[#172B4D]" />
+          <button type="submit"
+            class="tap-48 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold flex items-center justify-center gap-1">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Send</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: FUNDS ================= -->
+    <section id="tab-funds" class="tab-content hidden space-y-3">
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[#172B4D] dark:text-white">Fund Summary</h2>
+          <button type="button" onclick="openEditFundTargetModal()" id="editTargetBtn"
+            class="hidden h-9 px-3 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">
+            Edit Target
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] p-2.5">
+            <div class="text-[10px] font-semibold uppercase text-[#737B87]">Collected</div>
+            <div id="fundCollected" class="text-sm font-bold text-[#23845B] mt-0.5">₹0</div>
+          </div>
+          <div class="bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] p-2.5">
+            <div class="text-[10px] font-semibold uppercase text-[#737B87]">Needed</div>
+            <div id="fundNeeded" class="text-sm font-bold text-[#D99A35] mt-0.5">₹0</div>
+          </div>
+          <div class="bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] p-2.5">
+            <div class="text-[10px] font-semibold uppercase text-[#737B87]">Target</div>
+            <div id="fundTarget" class="text-sm font-bold text-[#172B4D] dark:text-white mt-0.5">₹0</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] text-[#737B87] mb-1">
+            <span id="fundPercentText">0% funded</span>
+            <span id="upiDisplay">UPI: -</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#E5E8ED] dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="fundProgressBar" class="h-full bg-[#23845B] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-2">
+        <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Student Contribution List</h3>
+        <div id="fundStudentsList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: TRACK+ & ADMIN ================= -->
+    <section id="tab-track" class="tab-content hidden space-y-3">
+      <div id="adminControlPanel" class="hidden bg-white dark:bg-slate-900 border border-[#172B4D] rounded-[10px] p-4 space-y-2.5">
+        <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Admin Controls</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openEditEventModal()"
+            class="tap-48 px-3 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 bg-[#F7F8FA] dark:bg-slate-800 text-xs font-semibold text-left">
+            Event & Status
+          </button>
+          <button type="button" onclick="openAddPollModal()"
+            class="tap-48 px-3 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 bg-[#F7F8FA] dark:bg-slate-800 text-xs font-semibold text-left">
+            New Poll
+          </button>
+          <button type="button" onclick="openAddNoticeModal()"
+            class="tap-48 px-3 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 bg-[#F7F8FA] dark:bg-slate-800 text-xs font-semibold text-left">
+            New Notice
+          </button>
+          <button type="button" onclick="openAddStudentModal()"
+            class="tap-48 px-3 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 bg-[#F7F8FA] dark:bg-slate-800 text-xs font-semibold text-left">
+            Add Student
+          </button>
+          <button type="button" onclick="openAdminChatAccessModal()"
+            class="tap-48 px-3 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 bg-[#F7F8FA] dark:bg-slate-800 text-xs font-semibold text-left">
+            Chat Remove / Re-Add
+          </button>
+          <button type="button" onclick="resetDemoData()"
+            class="tap-48 px-3 rounded-[8px] border border-[#D9534F]/40 bg-[#D9534F]/10 text-[#D9534F] text-xs font-semibold text-left">
+            Reset Data
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Sync Status</h3>
+          <span id="syncModeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700">GitHub Static (data.json)</span>
+        </div>
+        <p class="text-xs text-[#737B87]">GitHub Pages par initial data <b>data.json</b> se load hota hai. Multi-device live sync ke liye <b>FIREBASE_DB_URL</b> set karein.</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-4 text-xs text-[#737B87] space-y-1">
+        <div class="font-bold text-[#172B4D] dark:text-white">Shri Balaji College, Pacheri Bari</div>
+        <div>Batch 2018–2021</div>
+        <div class="font-semibold text-[#202938] dark:text-slate-200 pt-1">Designed & Developed by Ajay Yadav</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-slate-900 border-t border-[#E5E8ED] dark:border-slate-800"
+    style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="max-w-md mx-auto grid grid-cols-5">
+      <button type="button" onclick="switchTab('home')" id="nav-home"
+        class="nav-btn tap-48 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" onclick="switchTab('students')" id="nav-students"
+        class="nav-btn tap-48 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>Students</span>
+      </button>
+      <button type="button" onclick="switchTab('chat')" id="nav-chat"
+        class="nav-btn tap-48 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+        <i data-lucide="message-square" class="w-4 h-4"></i>
+        <span>Chat</span>
+      </button>
+      <button type="button" onclick="switchTab('funds')" id="nav-funds"
+        class="nav-btn tap-48 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+        <i data-lucide="wallet" class="w-4 h-4"></i>
+        <span>Funds</span>
+      </button>
+      <button type="button" onclick="switchTab('track')" id="nav-track"
+        class="nav-btn tap-48 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+        <i data-lucide="sliders" class="w-4 h-4"></i>
+        <span>Track+</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Container -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div id="modalBox" class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] max-w-md w-full max-h-[88vh] overflow-y-auto p-4 space-y-3">
+    </div>
+  </div>
+
+  <script>
+    // 1. Real Google Sign-In Client ID (Google Cloud Console se)
+    const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+
+    // 2. Optional Firebase Realtime Database URL for multi-device live sync
+    const FIREBASE_DB_URL = ""; // Example: "https://sbcpb-reunion-default-rtdb.asia-southeast1.firebasedatabase.app"
+    const DB_NODE = "sbcpb_reunion_2018_2021";
+
+    const ADMIN_PIN = "2021";
+    const STORAGE_KEY = "sbcpb_reunion_final_v1";
+    const GOOGLE_USER_KEY = "sbcpb_google_user_v1";
+
+    const FALLBACK_DATA = {
+      event: {
+        title: "Grand Alumni Meet — Batch 2018–2021",
+        date: "2027-02-17",
+        dateLabel: "17 Feb 2027",
+        time: "11:00 AM onwards",
+        venue: "Pacheri Bari / Venue Poll Pending",
+        status: "Tentative"
+      },
+      fund: {
+        target: 75000,
+        upiId: "reunion.balaji@upi"
+      },
+      students: [
+        {
+          id: "u1",
+          name: "Ajay Yadav",
+          gmail: "ajay.yadav2021@gmail.com",
+          chatAllowed: true,
+          stream: "Math",
+          city: "Pacheri Bari",
+          role: "Organizer",
+          photo: "https://api.dicebear.com/9.x/avataaars/svg?seed=AjayYadav",
+          rsvp: "yes",
+          guests: 1,
+          feeRequired: 1500,
+          feePaid: 1500
+        },
+        {
+          id: "u2",
+          name: "Pooja Sharma",
+          gmail: "pooja.sharma2021@gmail.com",
+          chatAllowed: true,
+          stream: "Bio",
+          city: "Jaipur",
+          role: "Coordinator",
+          photo: "https://api.dicebear.com/9.x/avataaars/svg?seed=PoojaSharma",
+          rsvp: "yes",
+          guests: 0,
+          feeRequired: 1500,
+          feePaid: 1500
+        },
+        {
+          id: "u3",
+          name: "Rohan Verma",
+          gmail: "rohan.verma2021@gmail.com",
+          chatAllowed: true,
+          stream: "Math",
+          city: "Delhi NCR",
+          role: "Engineer",
+          photo: "https://api.dicebear.com/9.x/avataaars/svg?seed=RohanVerma",
+          rsvp: "maybe",
+          guests: 1,
+          feeRequired: 1500,
+          feePaid: 1000
+        },
+        {
+          id: "u4",
+          name: "Neha Kumari",
+          gmail: "neha.kumari2021@gmail.com",
+          chatAllowed: true,
+          stream: "Bio",
+          city: "Sikar",
+          role: "Researcher",
+          photo: "https://api.dicebear.com/9.x/avataaars/svg?seed=NehaKumari",
+          rsvp: "yes",
+          guests: 0,
+          feeRequired: 1500,
+          feePaid: 500
+        }
+      ],
+      polls: [
+        {
+          id: "p1",
+          question: "Reunion Venue Kahan Rakhein?",
+          options: [
+            { id: "o1", label: "Shri Balaji College Seminar & Lawn", votes: ["u1", "u2"] },
+            { id: "o2", label: "Pacheri Bari Highway Banquet", votes: ["u3", "u4"] }
+          ]
+        }
+      ],
+      notices: [
+        {
+          id: "n1",
+          title: "17 Feb 2027 Reunion Update",
+          body: "Guest mode mein sabhi updates aur polls dekhe ja sakte hain. Comment ya chat karne ke liye Google account se sign in karein.",
+          time: "Today",
+          comments: [
+            { author: "Pooja Sharma (Bio)", email: "pooja.sharma2021@gmail.com", text: "Sabhi batchmates apna RSVP aur poll vote zaroor karein." }
+          ]
+        }
+      ],
+      chats: [
+        { id: "c1", name: "Ajay Yadav", stream: "Math", email: "ajay.yadav2021@gmail.com", text: "Welcome sabhi ko! Chat aur comments ke liye Google sign-in active hai.", time: "10:15 AM" }
+      ]
+    };
+
+    let state = {
+      lang: "hi",
+      dark: false,
+      isAdmin: false,
+      activeTab: "home",
+      selectedRsvpId: "u1",
+      streamFilter: "ALL",
+      ...structuredClone(FALLBACK_DATA)
+    };
+
+    let googleUser = loadGoogleSession();
+    let pendingAction = null;
+    let isApplyingRemoteState = false;
+    let liveStreamSource = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    async function bootstrapData() {
+      const saved = loadLocalState();
+      if (saved) {
+        state = { ...state, ...saved };
+        renderAll();
+      } else {
+        try {
+          const res = await fetch("./data.json", { cache: "no-store" });
+          if (res.ok) {
+            const json = await res.json();
+            state = { ...state, ...json };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
+        } catch {}
+        renderAll();
+      }
+      startLiveSync();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      pushStateToFirebase();
+    }
+
+    function isFirebaseConfigured() {
+      return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("https://"));
+    }
+
+    function getDbEndpoint() {
+      return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/${DB_NODE}.json`;
+    }
+
+    async function pushStateToFirebase() {
+      if (!isFirebaseConfigured() || isApplyingRemoteState) return;
+      try {
+        await fetch(getDbEndpoint(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: state.event,
+            fund: state.fund,
+            students: state.students,
+            polls: state.polls,
+            notices: state.notices,
+            chats: state.chats,
+            updatedAt: Date.now()
+          })
+        });
+      } catch {}
+    }
+
+    function mergeRemotePayload(remoteData) {
+      if (!remoteData || typeof remoteData !== "object") return;
+      isApplyingRemoteState = true;
+      try {
+        state = {
+          ...state,
+          event: remoteData.event || state.event,
+          fund: remoteData.fund || state.fund,
+          students: Array.isArray(remoteData.students) ? remoteData.students : state.students,
+          polls: Array.isArray(remoteData.polls) ? remoteData.polls : state.polls,
+          notices: Array.isArray(remoteData.notices) ? remoteData.notices : state.notices,
+          chats: Array.isArray(remoteData.chats) ? remoteData.chats : state.chats
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAll();
+      } finally {
+        isApplyingRemoteState = false;
+      }
+    }
+
+    async function pullInitialFirebaseState() {
+      if (!isFirebaseConfigured()) return;
+      try {
+        const res = await fetch(getDbEndpoint());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data) {
+          mergeRemotePayload(data);
+        } else {
+          await pushStateToFirebase();
+        }
+      } catch {}
+    }
+
+    function startLiveSync() {
+      const badge = document.getElementById("syncModeBadge");
+      if (!isFirebaseConfigured()) {
+        if (badge) badge.textContent = "GitHub Static (data.json + Local)";
+        return;
+      }
+      if (badge) badge.textContent = "Live Multi-Device Sync Active";
+      pullInitialFirebaseState();
+
+      if (liveStreamSource) liveStreamSource.close();
+      liveStreamSource = new EventSource(getDbEndpoint());
+      liveStreamSource.addEventListener("put", (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          if (payload.path === "/" && payload.data) {
+            mergeRemotePayload(payload.data);
+          } else {
+            pullInitialFirebaseState();
+          }
+        } catch {}
+      });
+      liveStreamSource.addEventListener("patch", () => pullInitialFirebaseState());
+    }
+
+    function loadGoogleSession() {
+      try {
+        const raw = localStorage.getItem(GOOGLE_USER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function parseJwt(token) {
+      const base64Url = token.split(".")[1];
+      const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join("")
+      );
+      return JSON.parse(jsonPayload);
+    }
+
+    function handleGoogleCredential(response) {
+      if (!response || !response.credential) return;
+      const payload = parseJwt(response.credential);
+      const email = (payload.email || "").toLowerCase();
+      if (!payload.email_verified || !email) {
+        alert("Verified Google email zaroori hai.");
+        return;
+      }
+
+      const matched = state.students.find((s) => (s.gmail || "").toLowerCase() === email);
+      if (matched && matched.chatAllowed === false) {
+        alert("Is Google account ka chat access Admin ne remove kiya hua hai.");
+        return;
+      }
+
+      googleUser = {
+        email,
+        name: matched ? matched.name : (payload.name || email.split("@")[0]),
+        stream: matched ? matched.stream : "Batch",
+        picture: payload.picture || ""
+      };
+      localStorage.setItem(GOOGLE_USER_KEY, JSON.stringify(googleUser));
+      closeModal();
+      renderAll();
+
+      if (typeof pendingAction === "function") {
+        const cb = pendingAction;
+        pendingAction = null;
+        cb(googleUser);
+      }
+    }
+
+    function requireGoogleSignIn(onVerified) {
+      if (googleUser && googleUser.email) {
+        onVerified(googleUser);
+        return;
+      }
+      pendingAction = onVerified;
+      openGoogleSignInModal();
+    }
+
+    function openGoogleSignInModal() {
+      const hasClientId = GOOGLE_CLIENT_ID && GOOGLE_CLIENT_ID.endsWith(".apps.googleusercontent.com") && !GOOGLE_CLIENT_ID.startsWith("YOUR_");
+      openModal(`
+        <div class="flex items-center justify-between border-b border-[#E5E8ED] dark:border-slate-800 pb-2.5">
+          <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Google Sign-In</h3>
+          <button type="button" onclick="pendingAction = null; closeModal();" class="h-9 w-9 rounded-[8px] flex items-center justify-center text-[#737B87]">✕</button>
+        </div>
+        <p class="text-xs text-[#737B87]">Chat ya comment post karne ke liye apne Google account se sign in karein.</p>
+        <div id="gsiButtonBox" class="flex justify-center py-2"></div>
+        ${!hasClientId ? `
+          <div class="rounded-[8px] border border-[#D99A35]/40 bg-[#D99A35]/10 p-2.5 text-[11px] text-[#737B87]">
+            Real Google button render karne ke liye <b>GOOGLE_CLIENT_ID</b> mein apna Google Cloud Web Client ID daalein.
+          </div>
+        ` : ""}
+      `);
+
+      if (hasClientId && window.google && window.google.accounts && window.google.accounts.id) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential
+        });
+        google.accounts.id.renderButton(document.getElementById("gsiButtonBox"), {
+          theme: state.dark ? "filled_black" : "outline",
+          size: "large",
+          text: "signin_with",
+          shape: "rectangular",
+          width: 280
+        });
+      }
+    }
+
+    function handleAuthButton() {
+      if (googleUser) {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          google.accounts.id.disableAutoSelect();
+        }
+        googleUser = null;
+        localStorage.removeItem(GOOGLE_USER_KEY);
+        renderAll();
+      } else {
+        openGoogleSignInModal();
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+    }
+
+    function applyTabVisibility() {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`tab-${state.activeTab}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("text-[#172B4D]", "dark:text-white");
+        btn.classList.add("text-[#737B87]");
+      });
+      const active = document.getElementById(`nav-${state.activeTab}`);
+      if (active) {
+        active.classList.remove("text-[#737B87]");
+        active.classList.add("text-[#172B4D]", "dark:text-white");
+      }
+    }
+
+    function toggleDark() {
+      state.dark = !state.dark;
+      saveState();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "hi" ? "en" : "hi";
+      saveState();
+    }
+
+    function toggleAdminMode() {
+      if (!state.isAdmin) {
+        openModal(`
+          <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Admin Access</h3>
+          <form onsubmit="verifyAdminPin(event)" class="space-y-2.5">
+            <input id="adminPinInp" type="password" required placeholder="Admin PIN (${ADMIN_PIN})"
+              class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+            <div class="flex gap-2 justify-end">
+              <button type="button" onclick="closeModal()" class="h-10 px-3 rounded-[8px] border border-[#E5E8ED] text-xs font-semibold">Cancel</button>
+              <button type="submit" class="h-10 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Unlock</button>
+            </div>
+          </form>
+        `);
+      } else {
+        state.isAdmin = false;
+        saveState();
+      }
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      if (document.getElementById("adminPinInp").value.trim() === ADMIN_PIN) {
+        state.isAdmin = true;
+        closeModal();
+        saveState();
+      } else {
+        alert("Galat Admin PIN.");
+      }
+    }
+
+    function applyChrome() {
+      document.documentElement.classList.toggle("dark", state.dark);
+      document.getElementById("langBtn").textContent = state.lang === "hi" ? "हिं / EN" : "EN / हिं";
+
+      const statusEl = document.getElementById("sessionStatusLabel");
+      if (state.isAdmin) {
+        statusEl.textContent = "Admin Mode";
+      } else if (googleUser) {
+        statusEl.textContent = `${googleUser.name} (${googleUser.stream})`;
+      } else {
+        statusEl.textContent = "Guest Mode";
+      }
+
+      document.getElementById("authActionBtn").textContent = googleUser ? "Logout" : "Google Login";
+
+      const adminBtn = document.getElementById("adminToggleBtn");
+      adminBtn.className = state.isAdmin
+        ? "h-10 px-2.5 rounded-[8px] bg-[#23845B] text-white text-xs font-semibold flex items-center gap-1"
+        : "h-10 px-2.5 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 text-xs font-semibold flex items-center gap-1";
+
+      document.getElementById("adminControlPanel").classList.toggle("hidden", !state.isAdmin);
+      document.getElementById("adminChatAccessBtn").classList.toggle("hidden", !state.isAdmin);
+      ["editEventBtn", "addPollBtn", "addNoticeBtn", "addStudentBtn", "editTargetBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", !state.isAdmin);
+      });
+    }
+
+    function renderEventAndKpis() {
+      const ev = state.event;
+      document.getElementById("evTitle").textContent = ev.title;
+      document.getElementById("evDateTime").textContent = `${ev.dateLabel} • ${ev.time}`;
+      document.getElementById("evVenue").textContent = ev.venue;
+
+      const badge = document.getElementById("eventStatusBadge");
+      if (ev.status === "Confirmed") {
+        badge.textContent = "Confirmed";
+        badge.className = "px-2.5 py-1 rounded-[6px] text-[11px] font-semibold uppercase tracking-wide cursor-pointer bg-[#23845B]/15 text-[#23845B]";
+      } else {
+        badge.textContent = "Tentative";
+        badge.className = "px-2.5 py-1 rounded-[6px] text-[11px] font-semibold uppercase tracking-wide cursor-pointer bg-[#D99A35]/15 text-[#D99A35]";
+      }
+
+      const confirmed = state.students.filter(s => s.rsvp === "yes");
+      const totalGuests = confirmed.reduce((sum, s) => sum + (Number(s.guests) || 0), 0);
+      const collected = state.students.reduce((sum, s) => sum + (Number(s.feePaid) || 0), 0);
+
+      document.getElementById("kpiConfirmed").textContent = confirmed.length;
+      document.getElementById("kpiGuests").textContent = totalGuests;
+      document.getElementById("kpiFund").textContent = `₹${collected.toLocaleString("en-IN")}`;
+    }
+
+    function adminQuickToggleStatus() {
+      if (!state.isAdmin) return;
+      state.event.status = state.event.status === "Confirmed" ? "Tentative" : "Confirmed";
+      saveState();
+    }
+
+    function updateCountdown() {
+      const diff = Math.max(0, new Date(`${state.event.date}T11:00:00`).getTime() - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    function renderRsvp() {
+      const sel = document.getElementById("rsvpMemberSelect");
+      sel.innerHTML = state.students.map(s =>
+        `<option value="${s.id}" ${s.id === state.selectedRsvpId ? "selected" : ""}>${s.name} (${s.stream})</option>`
+      ).join("");
+
+      const st = state.students.find(s => s.id === state.selectedRsvpId) || state.students[0];
+      if (!st) return;
+      ["yes", "maybe", "no"].forEach(val => {
+        const btn = document.getElementById(`rsvpBtn-${val}`);
+        btn.className = st.rsvp === val
+          ? "tap-48 rounded-[8px] border border-[#172B4D] bg-[#172B4D] text-white text-xs font-semibold flex items-center justify-center"
+          : "tap-48 rounded-[8px] border border-[#E5E8ED] dark:border-slate-700 bg-[#F7F8FA] dark:bg-slate-800 text-xs font-semibold flex items-center justify-center";
+      });
+      document.getElementById("rsvpGuestsCount").textContent = st.guests || 0;
+    }
+
+    function setRsvpStatus(val) {
+      const st = state.students.find(s => s.id === state.selectedRsvpId);
+      if (!st) return;
+      st.rsvp = val;
+      saveState();
+    }
+
+    function changeGuests(delta) {
+      const st = state.students.find(s => s.id === state.selectedRsvpId);
+      if (!st) return;
+      st.guests = Math.max(0, Math.min(10, (st.guests || 0) + delta));
+      saveState();
+    }
+
+    function renderPolls() {
+      const voterKey = googleUser?.email || `guest_${state.selectedRsvpId}`;
+      const container = document.getElementById("pollsContainer");
+      container.innerHTML = state.polls.map(poll => {
+        const total = poll.options.reduce((sum, o) => sum + o.votes.length, 0) || 1;
+        return `
+          <div class="border border-[#E5E8ED] dark:border-slate-800 rounded-[8px] p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs font-bold">${poll.question}</p>
+              ${state.isAdmin ? `<button type="button" onclick="deletePoll('${poll.id}')" class="text-xs font-semibold text-[#D9534F]">Delete</button>` : ""}
+            </div>
+            ${poll.options.map(opt => {
+              const pct = Math.round((opt.votes.length / total) * 100);
+              const voted = opt.votes.includes(voterKey);
+              return `
+                <button type="button" onclick="castVote('${poll.id}', '${opt.id}')"
+                  class="w-full min-h-[44px] text-left relative overflow-hidden rounded-[8px] border ${voted ? "border-[#172B4D]" : "border-[#E5E8ED] dark:border-slate-700"} px-3 py-2">
+                  <div class="absolute inset-y-0 left-0 bg-[#172B4D]/10 dark:bg-slate-700/40" style="width:${pct}%"></div>
+                  <div class="relative flex items-center justify-between text-xs font-semibold gap-2">
+                    <span>${voted ? "• " : ""}${opt.label}</span>
+                    <span>${opt.votes.length} (${pct}%)</span>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function castVote(pollId, optId) {
+      const voterKey = googleUser?.email || `guest_${state.selectedRsvpId}`;
+      const poll = state.polls.find(p => p.id === pollId);
+      if (!poll) return;
+      poll.options.forEach(o => { o.votes = o.votes.filter(v => v !== voterKey); });
+      const chosen = poll.options.find(o => o.id === optId);
+      if (chosen) chosen.votes.push(voterKey);
+      saveState();
+    }
+
+    function deletePoll(id) {
+      if (!state.isAdmin) return;
+      state.polls = state.polls.filter(p => p.id !== id);
+      saveState();
+    }
+
+    function openAddPollModal() {
+      if (!state.isAdmin) return;
+      openModal(`
+        <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">New Poll</h3>
+        <form onsubmit="saveNewPoll(event)" class="space-y-2.5">
+          <input id="pollQ" type="text" required placeholder="Question" class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <input id="pollOpt1" type="text" required placeholder="Option 1" class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <input id="pollOpt2" type="text" required placeholder="Option 2" class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <div class="flex gap-2 justify-end">
+            <button type="button" onclick="closeModal()" class="h-10 px-3 rounded-[8px] border border-[#E5E8ED] text-xs font-semibold">Cancel</button>
+            <button type="submit" class="h-10 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Create</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewPoll(e) {
+      e.preventDefault();
+      state.polls.unshift({
+        id: "p_" + Date.now(),
+        question: document.getElementById("pollQ").value.trim(),
+        options: [
+          { id: "o1_" + Date.now(), label: document.getElementById("pollOpt1").value.trim(), votes: [] },
+          { id: "o2_" + Date.now(), label: document.getElementById("pollOpt2").value.trim(), votes: [] }
+        ]
+      });
+      closeModal();
+      saveState();
+    }
+
+    function renderNotices() {
+      const container = document.getElementById("noticesContainer");
+      container.innerHTML = state.notices.map(n => `
+        <div class="border border-[#E5E8ED] dark:border-slate-800 rounded-[8px] p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold">${n.title}</h4>
+              <span class="text-[10px] text-[#737B87]">${n.time}</span>
+            </div>
+            ${state.isAdmin ? `<button type="button" onclick="deleteNotice('${n.id}')" class="text-xs font-semibold text-[#D9534F]">Delete</button>` : ""}
+          </div>
+          <p class="text-xs leading-relaxed">${n.body}</p>
+          <div class="bg-[#F7F8FA] dark:bg-slate-800/70 rounded-[8px] p-2.5 space-y-1.5">
+            ${(n.comments || []).map(c => `
+              <div class="text-[11px]"><span class="font-semibold text-[#172B4D] dark:text-slate-200">${c.author}:</span> ${c.text}</div>
+            `).join("")}
+            <form onsubmit="handleCommentSubmit(event, '${n.id}')" class="flex gap-1.5 pt-1">
+              <input type="text" required placeholder="Comment likhein (Google login required)..."
+                class="flex-1 h-9 px-2.5 rounded-[8px] bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-700 text-xs" />
+              <button type="submit" class="h-9 px-3 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Post</button>
+            </form>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleCommentSubmit(e, noticeId) {
+      e.preventDefault();
+      const inp = e.target.querySelector("input");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      requireGoogleSignIn((user) => {
+        const notice = state.notices.find(n => n.id === noticeId);
+        if (notice) {
+          notice.comments = notice.comments || [];
+          notice.comments.push({
+            author: `${user.name} (${user.stream})`,
+            email: user.email,
+            text
+          });
+          inp.value = "";
+          saveState();
+        }
+      });
+    }
+
+    function deleteNotice(id) {
+      if (!state.isAdmin) return;
+      state.notices = state.notices.filter(n => n.id !== id);
+      saveState();
+    }
+
+    function openAddNoticeModal() {
+      if (!state.isAdmin) return;
+      openModal(`
+        <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">New Notice</h3>
+        <form onsubmit="saveNewNotice(event)" class="space-y-2.5">
+          <input id="noticeTitle" type="text" required placeholder="Title" class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <textarea id="noticeBody" rows="3" required placeholder="Message..." class="w-full p-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs"></textarea>
+          <div class="flex gap-2 justify-end">
+            <button type="button" onclick="closeModal()" class="h-10 px-3 rounded-[8px] border border-[#E5E8ED] text-xs font-semibold">Cancel</button>
+            <button type="submit" class="h-10 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Publish</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewNotice(e) {
+      e.preventDefault();
+      state.notices.unshift({
+        id: "n_" + Date.now(),
+        title: document.getElementById("noticeTitle").value.trim(),
+        body: document.getElementById("noticeBody").value.trim(),
+        time: "Just now",
+        comments: []
+      });
+      closeModal();
+      saveState();
+    }
+
+    function setStreamFilter(stream) {
+      state.streamFilter = stream;
+      saveState();
+    }
+
+    function renderStudents() {
+      ["ALL", "Math", "Bio"].forEach(s => {
+        const btn = document.getElementById(`filter-${s}`);
+        btn.className = s === state.streamFilter
+          ? "h-10 rounded-[6px] text-xs font-semibold transition bg-white dark:bg-slate-900 text-[#172B4D] dark:text-white border border-[#E5E8ED] dark:border-slate-700"
+          : "h-10 rounded-[6px] text-xs font-semibold transition text-[#737B87]";
+      });
+
+      const q = (document.getElementById("studentSearch")?.value || "").toLowerCase().trim();
+      const filtered = state.students.filter(s => {
+        const matchStream = state.streamFilter === "ALL" || s.stream === state.streamFilter;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.city.toLowerCase().includes(q);
+        return matchStream && matchQ;
+      });
+
+      document.getElementById("studentsList").innerHTML = filtered.map(s => {
+        const due = Math.max(0, (s.feeRequired || 0) - (s.feePaid || 0));
+        return `
+          <div onclick="openStudentDetailModal('${s.id}')"
+            class="bg-white dark:bg-slate-900 border border-[#E5E8ED] dark:border-slate-800 rounded-[10px] p-3 flex items-center gap-3 cursor-pointer hover:border-[#172B4D] transition">
+            <img src="${s.photo}" alt="${s.name}" class="w-11 h-11 rounded-[8px] object-cover bg-[#F7F8FA] border border-[#E5E8ED] shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold truncate">${s.name}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-[5px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700">${s.stream}</span>
+              </div>
+              <p class="text-[11px] text-[#737B87] truncate">${s.city} • RSVP: ${s.rsvp.toUpperCase()}</p>
+              <p class="text-[11px] font-semibold mt-0.5">
+                <span class="text-[#23845B]">Paid: ₹${s.feePaid || 0}</span> •
+                <span class="text-[#D99A35]">Due: ₹${due}</span>
+              </p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#737B87] shrink-0"></i>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function openStudentDetailModal(id) {
+      const s = state.students.find(x => x.id === id);
+      if (!s) return;
+      const due = Math.max(0, (s.feeRequired || 0) - (s.feePaid || 0));
+      const canPhoto = state.isAdmin || (googleUser && googleUser.email && s.gmail && googleUser.email.toLowerCase() === s.gmail.toLowerCase());
+
+      openModal(`
+        <div class="flex items-center justify-between border-b border-[#E5E8ED] dark:border-slate-800 pb-2.5">
+          <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Student Details</h3>
+          <button type="button" onclick="closeModal()" class="h-9 w-9 rounded-[8px] flex items-center justify-center text-[#737B87]">✕</button>
+        </div>
+        <div class="flex items-center gap-3 pt-1">
+          <img src="${s.photo}" alt="${s.name}" class="w-16 h-16 rounded-[10px] object-cover border border-[#E5E8ED] bg-[#F7F8FA]" />
+          <div>
+            <div class="text-sm font-bold">${s.name}</div>
+            <div class="text-xs text-[#737B87]">${s.stream} • ${s.city}</div>
+            <div class="text-xs text-[#737B87]">${s.role || ""}</div>
+            ${canPhoto ? `
+              <label class="mt-2 inline-flex items-center h-8 px-2.5 rounded-[6px] border border-[#E5E8ED] text-xs font-semibold cursor-pointer">
+                <span>Photo Change</span>
+                <input type="file" accept="image/*" onchange="handleStudentPhotoUpload(event, '${s.id}')" class="hidden" />
+              </label>
+            ` : ""}
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-[#F7F8FA] dark:bg-slate-800 rounded-[8px] p-2.5 border border-[#E5E8ED] dark:border-slate-700">
+          <div><div class="text-[10px] text-[#737B87]">Total</div><div class="text-xs font-bold">₹${s.feeRequired || 0}</div></div>
+          <div><div class="text-[10px] text-[#23845B]">Paid</div><div class="text-xs font-bold text-[#23845B]">₹${s.feePaid || 0}</div></div>
+          <div><div class="text-[10px] text-[#D99A35]">Due</div><div class="text-xs font-bold text-[#D99A35]">₹${due}</div></div>
+        </div>
+        ${state.isAdmin ? `
+          <form onsubmit="adminUpdateStudent(event, '${s.id}')" class="space-y-2 border-t border-[#E5E8ED] dark:border-slate-800 pt-3">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="edName" type="text" value="${s.name}" required class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+              <select id="edStream" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs">
+                <option value="Math" ${s.stream === "Math" ? "selected" : ""}>Math</option>
+                <option value="Bio" ${s.stream === "Bio" ? "selected" : ""}>Bio</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="edCity" type="text" value="${s.city}" required class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+              <input id="edGmail" type="email" value="${s.gmail || ""}" placeholder="student@gmail.com" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="edReq" type="number" value="${s.feeRequired || 0}" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+              <input id="edPaid" type="number" value="${s.feePaid || 0}" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+            </div>
+            <div class="flex justify-between pt-1">
+              <button type="button" onclick="deleteStudent('${s.id}')" class="h-10 px-3 rounded-[8px] bg-[#D9534F]/10 text-[#D9534F] text-xs font-semibold">Delete</button>
+              <button type="submit" class="h-10 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Save</button>
+            </div>
+          </form>
+        ` : ""}
+      `);
+    }
+
+    function handleStudentPhotoUpload(e, id) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const st = state.students.find(x => x.id === id);
+        if (st) {
+          st.photo = reader.result;
+          saveState();
+          openStudentDetailModal(id);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function adminUpdateStudent(e, id) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const st = state.students.find(x => x.id === id);
+      if (!st) return;
+      st.name = document.getElementById("edName").value.trim();
+      st.stream = document.getElementById("edStream").value;
+      st.city = document.getElementById("edCity").value.trim();
+      st.gmail = document.getElementById("edGmail").value.trim().toLowerCase();
+      st.feeRequired = Number(document.getElementById("edReq").value) || 0;
+      st.feePaid = Number(document.getElementById("edPaid").value) || 0;
+      closeModal();
+      saveState();
+    }
+
+    function deleteStudent(id) {
+      if (!state.isAdmin) return;
+      state.students = state.students.filter(x => x.id !== id);
+      closeModal();
+      saveState();
+    }
+
+    function openAddStudentModal() {
+      if (!state.isAdmin) return;
+      openModal(`
+        <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Add Student</h3>
+        <form onsubmit="saveNewStudent(event)" class="space-y-2.5">
+          <input id="newStName" type="text" required placeholder="Full Name" class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="newStStream" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs">
+              <option value="Math">Math</option>
+              <option value="Bio">Bio</option>
+            </select>
+            <input id="newStCity" type="text" required placeholder="City" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          </div>
+          <input id="newStGmail" type="email" placeholder="student@gmail.com" class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="newStReq" type="number" value="1500" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+            <input id="newStPaid" type="number" value="0" class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          </div>
+          <div class="flex gap-2 justify-end">
+            <button type="button" onclick="closeModal()" class="h-10 px-3 rounded-[8px] border border-[#E5E8ED] text-xs font-semibold">Cancel</button>
+            <button type="submit" class="h-10 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Add</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById("newStName").value.trim();
+      state.students.push({
+        id: "u_" + Date.now(),
+        name,
+        stream: document.getElementById("newStStream").value,
+        city: document.getElementById("newStCity").value.trim(),
+        gmail: document.getElementById("newStGmail").value.trim().toLowerCase(),
+        chatAllowed: true,
+        role: "Alumni",
+        photo: `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(name)}`,
+        rsvp: "maybe",
+        guests: 0,
+        feeRequired: Number(document.getElementById("newStReq").value) || 0,
+        feePaid: Number(document.getElementById("newStPaid").value) || 0
+      });
+      closeModal();
+      saveState();
+    }
+
+    function renderChat() {
+      const banner = document.getElementById("chatIdentityBanner");
+      if (!googleUser) {
+        banner.innerHTML = `
+          <span class="text-[#737B87]">Guest Mode: Chat bhejne ke liye Google login karein.</span>
+          <button type="button" onclick="openGoogleSignInModal()" class="h-8 px-2.5 rounded-[6px] bg-[#172B4D] text-white text-[11px] font-semibold shrink-0">Google Login</button>
+        `;
+      } else {
+        banner.innerHTML = `
+          <span>Signed in: <b>${googleUser.name}</b> (${googleUser.stream})</span>
+          <span class="text-[11px] text-[#737B87] truncate">${googleUser.email}</span>
+        `;
+      }
+
+      document.getElementById("chatMessages").innerHTML = state.chats.map(c => {
+        const isMe = googleUser && c.email && c.email.toLowerCase() === googleUser.email.toLowerCase();
+        return `
+          <div class="flex flex-col ${isMe ? "items-end" : "items-start"}">
+            <div class="max-w-[82%] rounded-[8px] px-3 py-2 border ${
+              isMe
+                ? "bg-[#172B4D] text-white border-[#172B4D]"
+                : "bg-[#F7F8FA] dark:bg-slate-800 border-[#E5E8ED] dark:border-slate-700"
+            }">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-semibold opacity-80 mb-0.5">
+                <span>${c.name} • ${c.stream}</span>
+                ${state.isAdmin ? `<button type="button" onclick="deleteChatMessage('${c.id}')" class="underline">Del</button>` : ""}
+              </div>
+              <p class="text-xs break-words">${c.text}</p>
+              <div class="text-[9px] opacity-65 text-right mt-0.5">${c.time}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      requireGoogleSignIn((user) => {
+        const matched = state.students.find(s => (s.gmail || "").toLowerCase() === user.email.toLowerCase());
+        if (matched && matched.chatAllowed === false) {
+          alert("Aapka chat access Admin ne remove kiya hua hai.");
+          return;
+        }
+        state.chats.push({
+          id: "c_" + Date.now(),
+          name: user.name,
+          stream: user.stream,
+          email: user.email,
+          text,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        inp.value = "";
+        saveState();
+      });
+    }
+
+    function deleteChatMessage(id) {
+      if (!state.isAdmin) return;
+      state.chats = state.chats.filter(c => c.id !== id);
+      saveState();
+    }
+
+    function openAdminChatAccessModal() {
+      if (!state.isAdmin) return;
+      openModal(`
+        <div class="flex items-center justify-between border-b border-[#E5E8ED] dark:border-slate-800 pb-2">
+          <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Chat Remove / Re-Add</h3>
+          <button type="button" onclick="closeModal()" class="h-9 w-9 rounded-[8px] flex items-center justify-center text-[#737B87]">✕</button>
+        </div>
+        <div class="space-y-2 max-h-[60vh] overflow-y-auto pt-1">
+          ${state.students.map(s => {
+            const allowed = s.chatAllowed !== false;
+            return `
+              <div class="flex items-center justify-between gap-2 border border-[#E5E8ED] dark:border-slate-800 rounded-[8px] p-2.5">
+                <div>
+                  <div class="text-xs font-bold">${s.name} (${s.stream})</div>
+                  <div class="text-[10px] text-[#737B87]">${s.gmail || "No Gmail set"}</div>
+                </div>
+                <button type="button" onclick="toggleStudentChatAccess('${s.id}')"
+                  class="h-9 px-3 rounded-[8px] text-xs font-semibold ${allowed ? "bg-[#D9534F]/10 text-[#D9534F]" : "bg-[#23845B] text-white"}">
+                  ${allowed ? "Remove" : "Re-Add"}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `);
+    }
+
+    function toggleStudentChatAccess(id) {
+      if (!state.isAdmin) return;
+      const st = state.students.find(x => x.id === id);
+      if (!st) return;
+      st.chatAllowed = st.chatAllowed === false ? true : false;
+      saveState();
+      openAdminChatAccessModal();
+    }
+
+    function renderFunds() {
+      const collected = state.students.reduce((sum, s) => sum + (Number(s.feePaid) || 0), 0);
+      const target = Math.max(1, Number(state.fund.target) || 1);
+      const needed = Math.max(0, Number(state.fund.target || 0) - collected);
+      const pct = Math.min(100, Math.round((collected / target) * 100));
+
+      document.getElementById("fundCollected").textContent = `₹${collected.toLocaleString("en-IN")}`;
+      document.getElementById("fundNeeded").textContent = `₹${needed.toLocaleString("en-IN")}`;
+      document.getElementById("fundTarget").textContent = `₹${Number(state.fund.target || 0).toLocaleString("en-IN")}`;
+      document.getElementById("fundPercentText").textContent = `${pct}% funded`;
+      document.getElementById("upiDisplay").textContent = `UPI: ${state.fund.upiId}`;
+      document.getElementById("fundProgressBar").style.width = `${pct}%`;
+
+      document.getElementById("fundStudentsList").innerHTML = state.students.map(s => {
+        const due = Math.max(0, (s.feeRequired || 0) - (s.feePaid || 0));
+        return `
+          <div class="flex items-center justify-between bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] dark:border-slate-700 rounded-[8px] px-3 py-2 text-xs">
+            <div>
+              <div class="font-bold">${s.name} <span class="text-[10px] text-[#737B87]">(${s.stream})</span></div>
+              <div class="text-[11px] text-[#737B87]">Paid: <b class="text-[#23845B]">₹${s.feePaid || 0}</b> • Due: <b class="text-[#D99A35]">₹${due}</b></div>
+            </div>
+            ${state.isAdmin ? `<button type="button" onclick="openStudentDetailModal('${s.id}')" class="h-9 px-3 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Edit</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openEditFundTargetModal() {
+      if (!state.isAdmin) return;
+      openModal(`
+        <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Edit Fund Target & UPI</h3>
+        <form onsubmit="saveFundTarget(event)" class="space-y-2.5">
+          <input id="fTargetInp" type="number" value="${state.fund.target}" required class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <input id="fUpiInp" type="text" value="${state.fund.upiId}" required class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <div class="flex gap-2 justify-end">
+            <button type="button" onclick="closeModal()" class="h-10 px-3 rounded-[8px] border border-[#E5E8ED] text-xs font-semibold">Cancel</button>
+            <button type="submit" class="h-10 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Save</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveFundTarget(e) {
+      e.preventDefault();
+      state.fund.target = Number(document.getElementById("fTargetInp").value) || 0;
+      state.fund.upiId = document.getElementById("fUpiInp").value.trim();
+      closeModal();
+      saveState();
+    }
+
+    function openEditEventModal() {
+      if (!state.isAdmin) return;
+      openModal(`
+        <h3 class="text-sm font-bold text-[#172B4D] dark:text-white">Edit Event</h3>
+        <form onsubmit="saveEventEdit(event)" class="space-y-2.5">
+          <input id="evTitleInp" type="text" value="${state.event.title}" required class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="evDateInp" type="date" value="${state.event.date}" required class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+            <input id="evTimeInp" type="text" value="${state.event.time}" required class="h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          </div>
+          <input id="evVenueInp" type="text" value="${state.event.venue}" required class="w-full tap-48 px-3 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs" />
+          <select id="evStatusInp" class="w-full h-10 px-2.5 rounded-[8px] bg-[#F7F8FA] dark:bg-slate-800 border border-[#E5E8ED] text-xs">
+            <option value="Tentative" ${state.event.status === "Tentative" ? "selected" : ""}>Tentative</option>
+            <option value="Confirmed" ${state.event.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+          </select>
+          <div class="flex gap-2 justify-end">
+            <button type="button" onclick="closeModal()" class="h-10 px-3 rounded-[8px] border border-[#E5E8ED] text-xs font-semibold">Cancel</button>
+            <button type="submit" class="h-10 px-4 rounded-[8px] bg-[#172B4D] text-white text-xs font-semibold">Save</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveEventEdit(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById("evDateInp").value;
+      const dObj = new Date(dateVal + "T00:00:00");
+      state.event.title = document.getElementById("evTitleInp").value.trim();
+      state.event.date = dateVal;
+      state.event.dateLabel = isNaN(dObj.getTime()) ? dateVal : dObj.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      state.event.time = document.getElementById("evTimeInp").value.trim();
+      state.event.venue = document.getElementById("evVenueInp").value.trim();
+      state.event.status = document.getElementById("evStatusInp").value;
+      closeModal();
+      saveState();
+    }
+
+    function shareWhatsApp() {
+      const msg = `*Shri Balaji College, Pacheri Bari (2018–2021) Reunion*\nDate: ${state.event.dateLabel} (${state.event.status})\nVenue: ${state.event.venue}\n\n${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function resetDemoData() {
+      if (!state.isAdmin) return;
+      if (confirm("Reset data to default?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = {
+          ...state,
+          ...structuredClone(FALLBACK_DATA)
+        };
+        saveState();
+      }
+    }
+
+    function openModal(html) {
+      document.getElementById("modalBox").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+
+    function renderAll() {
+      applyChrome();
+      applyTabVisibility();
+      renderEventAndKpis();
+      updateCountdown();
+      renderRsvp();
+      renderPolls();
+      renderNotices();
+      renderStudents();
+      renderChat();
+      renderFunds();
+      lucide.createIcons();
+    }
+
+    setInterval(updateCountdown, 1000);
+    bootstrapData();
+  </script>
+</body>
+</html>

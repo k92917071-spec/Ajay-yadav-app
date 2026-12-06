@@ -1,0 +1,115 @@
+{
+  "event": {
+    "title": "Grand Alumni Meet — Batch 2018–2021",
+    "date": "2027-02-17",
+    "dateLabel": "17 Feb 2027",
+    "time": "11:00 AM onwards",
+    "venue": "Pacheri Bari / Venue Poll Pending",
+    "status": "Tentative"
+  },
+  "fund": {
+    "target": 75000,
+    "upiId": "reunion.balaji@upi"
+  },
+  "students": [
+    {
+      "id": "u1",
+      "name": "Ajay Yadav",
+      "gmail": "ajay.yadav2021@gmail.com",
+      "chatAllowed": true,
+      "stream": "Math",
+      "city": "Pacheri Bari",
+      "role": "Organizer",
+      "photo": "https://api.dicebear.com/9.x/avataaars/svg?seed=AjayYadav",
+      "rsvp": "yes",
+      "guests": 1,
+      "feeRequired": 1500,
+      "feePaid": 1500
+    },
+    {
+      "id": "u2",
+      "name": "Pooja Sharma",
+      "gmail": "pooja.sharma2021@gmail.com",
+      "chatAllowed": true,
+      "stream": "Bio",
+      "city": "Jaipur",
+      "role": "Coordinator",
+      "photo": "https://api.dicebear.com/9.x/avataaars/svg?seed=PoojaSharma",
+      "rsvp": "yes",
+      "guests": 0,
+      "feeRequired": 1500,
+      "feePaid": 1500
+    },
+    {
+      "id": "u3",
+      "name": "Rohan Verma",
+      "gmail": "rohan.verma2021@gmail.com",
+      "chatAllowed": true,
+      "stream": "Math",
+      "city": "Delhi NCR",
+      "role": "Engineer",
+      "photo": "https://api.dicebear.com/9.x/avataaars/svg?seed=RohanVerma",
+      "rsvp": "maybe",
+      "guests": 1,
+      "feeRequired": 1500,
+      "feePaid": 1000
+    },
+    {
+      "id": "u4",
+      "name": "Neha Kumari",
+      "gmail": "neha.kumari2021@gmail.com",
+      "chatAllowed": true,
+      "stream": "Bio",
+      "city": "Sikar",
+      "role": "Researcher",
+      "photo": "https://api.dicebear.com/9.x/avataaars/svg?seed=NehaKumari",
+      "rsvp": "yes",
+      "guests": 0,
+      "feeRequired": 1500,
+      "feePaid": 500
+    }
+  ],
+  "polls": [
+    {
+      "id": "p1",
+      "question": "Reunion Venue Kahan Rakhein?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Shri Balaji College Seminar & Lawn",
+          "votes": ["u1", "u2"]
+        },
+        {
+          "id": "o2",
+          "label": "Pacheri Bari Highway Banquet",
+          "votes": ["u3", "u4"]
+        }
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "id": "n1",
+      "title": "17 Feb 2027 Reunion Update",
+      "body": "Guest mode mein sabhi updates aur polls dekhe ja sakte hain. Comment ya chat karne ke liye Google account se sign in karein.",
+      "time": "Today",
+      "comments": [
+        {
+          "author": "Pooja Sharma (Bio)",
+          "email": "pooja.sharma2021@gmail.com",
+          "text": "Sabhi batchmates apna RSVP aur poll vote zaroor karein."
+        }
+      ]
+    }
+  ],
+  "chats": [
+    {
+      "id": "c1",
+      "name": "Ajay Yadav",
+      "stream": "Math",
+      "email": "ajay.yadav2021@gmail.com",
+      "text": "Welcome sabhi ko! Chat aur comments ke liye Google sign-in active hai.",
+      "time": "10:15 AM"
+    }
+  ]
+}
